@@ -1,0 +1,65 @@
+:root {
+  color-scheme: dark;
+  font-family: system-ui, sans-serif;
+  background: #040806;
+  color: #e6f8eb;
+  --quiet: #aec2b4;
+  --lime: #7bff9f;
+  --line: #245336;
+}
+* { box-sizing: border-box; }
+body { margin: 0; min-width: 280px; }
+main { width: min(100%, 530px); padding: 22px 16px 20px; margin: auto; }
+header, .controls, .arena-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+h1 { margin: 0; font-size: clamp(2.3rem, 9vw, 3.6rem); font-weight: 850; line-height: 1; letter-spacing: -.085em; }
+h1 span { color: var(--lime); }
+header p, .mode p { margin: 8px 0 0; color: var(--quiet); font-size: .81rem; }
+button { font: inherit; color: inherit; cursor: pointer; touch-action: manipulation; }
+button:focus-visible { outline: 2px solid var(--lime); outline-offset: 3px; }
+.icon-button, .pad button, .mode button {
+  background: #0e2116; border: 1px solid var(--line); border-radius: 8px; min-height: 44px;
+}
+.icon-button { min-width: 44px; font-size: 1.5rem; }
+.telemetry {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px;
+  margin: 16px 0 12px; padding: 11px 12px; border-block: 1px solid var(--line);
+}
+.telemetry > div { display: grid; gap: 4px; }
+.telemetry span, .eyebrow { font: 700 .69rem ui-monospace, monospace; letter-spacing: .12em; color: var(--quiet); }
+.telemetry strong { font: 700 clamp(.88rem, 4vw, 1.35rem) ui-monospace, monospace; white-space: nowrap; }
+.telemetry div:last-child strong { color: var(--lime); }
+.arena { border: 1px solid var(--line); background: #07110b; border-radius: 12px; padding: 10px; }
+.arena-top { padding: 0 2px 10px; font-size: .86rem; }
+.arena-top span:last-child { color: var(--quiet); font: .76rem ui-monospace, monospace; }
+.board { position: relative; aspect-ratio: 1; overflow: hidden; border-radius: 6px; }
+canvas { width: 100%; height: 100%; display: block; touch-action: none; }
+.overlay { position: absolute; inset: 0; display: grid; place-items: center; background: #040906b5; padding: 12px; }
+.overlay[hidden] { display: none; }
+.brief { width: min(100%, 310px); background: #0e2116; border: 1px solid #35754b; border-radius: 12px; padding: clamp(13px, 4vw, 23px); }
+.brief h2 { margin: 7px 0; font-size: clamp(1.45rem, 6vw, 2.3rem); line-height: 1; letter-spacing: -.06em; }
+.brief p { margin: 0 0 10px; }
+.brief #description { color: var(--quiet); max-width: 26ch; line-height: 1.4; font-size: .86rem; }
+#start { border: 0; border-radius: 7px; background: var(--lime); color: #051309; font-weight: 800; min-height: 44px; padding: 8px 14px; }
+.sectors { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; margin-top: 10px; }
+.sectors i { display: block; height: 4px; border-radius: 3px; background: #264a31; }
+.sectors i.active { background: #4db872; }
+.sectors i.complete { background: var(--lime); }
+.controls { padding-top: 10px; }
+.mode button { padding: 0 10px; font-weight: 650; font-size: .82rem; }
+.mode button[aria-pressed="true"] { border-color: var(--lime); color: var(--lime); }
+.mode p { max-width: 21ch; }
+.pad { display: grid; grid-template-columns: repeat(3, 44px); gap: 4px; flex: none; }
+.pad button { font-size: 1.24rem; }
+.pad button:first-child { grid-column: 2; }
+.pad button:nth-child(2) { grid-column: 1; }
+:fullscreen { background: #040806; overflow: auto; }
+:fullscreen main { width: min(100%, max(320px, calc(100dvh - 240px)), 530px); }
+body.expanded { overflow: hidden; }
+body.expanded main { position: fixed; inset: 0; width: 100%; max-width: none; overflow: auto; background: #040806; }
+body.expanded main > * { max-width: min(630px, max(290px, calc(100dvh - 190px))); margin-inline: auto; }
+body.expanded header p { display: none; }
+@media (min-width: 600px) and (max-height: 880px) { main { max-width: max(360px, min(530px, calc(100dvh - 230px))); } }
+@media (max-width: 380px) { main { padding: 14px 10px; } .arena { padding: 7px; } }
+#retry { margin: 8px 0 0 8px; min-height: 44px; background: transparent; border: 1px solid var(--line); border-radius: 7px; padding: 0 9px; }
+
+.back { display: inline-block; color: var(--lime); margin-bottom: .85rem; font: .82rem ui-monospace, monospace; text-underline-offset: .2em; }
