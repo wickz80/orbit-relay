@@ -1,6 +1,6 @@
 # Orbit Relay
 
-Private source for the five-level maze chase in Wix Lab. The game ships as part
+Source for the five-level maze chase in Wix Lab. The game ships as part
 of the lab dashboard container and is playable at `/lab/orbit-relay/`.
 
 `public/engine.mjs` defines the seeded levels and deterministic game loop.
